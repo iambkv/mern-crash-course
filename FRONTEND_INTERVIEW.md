@@ -129,6 +129,11 @@ console.log('5');                          // Call Stack (sync)
 ### Interview Questions:
 
 **Q: What is the output of this code?**
+
+> **📖 Definition:** The event loop decides the order in which JavaScript runs code. Normal code runs first, then promises (microtasks), then timers like setTimeout (macrotasks).
+>
+> **🏢 Real-time Example:** Think of a shop counter. The cashier finishes the customer in front of him first (normal code). Then he handles quick requests (promises). Then the people who said 'call me after 5 minutes' (setTimeout).
+
 ```javascript
 async function foo() {
   console.log('A');
@@ -150,6 +155,11 @@ console.log('D');
 ```
 
 **Q: Why does setTimeout(fn, 0) not execute immediately?**
+
+> **📖 Definition:** Even with 0 ms, setTimeout does not run right away. It goes to a queue and runs only after the current code and all promises are finished.
+>
+> **🏢 Real-time Example:** You tell a friend 'I'll call you in 0 minutes' but you are in a meeting. You call him only after the meeting ends. Same here: the callback waits until the call stack is empty.
+
 ```javascript
 // Even with 0ms delay, setTimeout callback goes to Task Queue
 // It can only execute AFTER:
@@ -172,6 +182,11 @@ console.log('end');
 ```
 
 **Q: How can you prevent the event loop from being blocked?**
+
+> **📖 Definition:** The event loop is blocked when heavy code runs for a long time, so clicks and scrolling freeze. Break the work into small parts or use a Web Worker.
+>
+> **🏢 Real-time Example:** A page sorts 1 lakh rows and the screen hangs. If you sort in small chunks, or in a Web Worker, the page keeps responding.
+
 ```javascript
 // BAD: Long synchronous loop blocks everything
 function processLargeArray(arr) {
@@ -252,6 +267,11 @@ counter.getCount();  // 2
 ### Interview Questions:
 
 **Q: Classic closure problem with var in loops**
+
+> **📖 Definition:** A closure is a function that remembers the variables around it. With `var` in a loop, all functions share one variable, so they all see the last value. `let` creates a new variable for every loop turn.
+>
+> **🏢 Real-time Example:** Five students are given one shared notebook, and the last student writes '5' on it. Everyone reads 5. With `let`, each student gets his own notebook.
+
 ```javascript
 // BAD: All callbacks share the same 'i' variable
 for (var i = 0; i < 3; i++) {
@@ -280,6 +300,11 @@ for (var i = 0; i < 3; i++) {
 ```
 
 **Q: Real-world use of closures**
+
+> **📖 Definition:** Closures are used to keep data private and remember values, like counters, once-only functions, and debounce.
+>
+> **🏢 Real-time Example:** An ATM card holder knows his own PIN, but nobody else can see it. In the same way, a closure keeps a private variable that only its own function can use.
+
 ```javascript
 // 1. Data Privacy / Encapsulation
 function createBankAccount(initialBalance) {
@@ -386,6 +411,11 @@ dog.isAlive;  // true — found on prototype
 ### Interview Questions:
 
 **Q: Difference between __proto__, prototype, and Object.create()?**
+
+> **📖 Definition:** `prototype` is the shared template of a constructor function. `__proto__` is the link an object uses to find that template. `Object.create()` makes a new object with a chosen parent.
+>
+> **🏢 Real-time Example:** A family tree. The child (object) can use things from the parent (prototype) if he doesn't have them himself, like using the family car.
+
 ```javascript
 // prototype → property on CONSTRUCTOR FUNCTIONS
 // __proto__ → link on INSTANCES pointing to constructor's prototype
@@ -428,6 +458,11 @@ rex instanceof Animal; // true
 ```
 
 **Q: How does `new` keyword work internally?**
+
+> **📖 Definition:** `new` creates an empty object, links it to the prototype, runs the constructor with `this` set to the new object, and returns it.
+>
+> **🏢 Real-time Example:** A factory takes a blank mobile body, fits the parts from a blueprint, and gives you the finished phone. `new` does the same with an object.
+
 ```javascript
 // When you call `new Person('John')`, this happens:
 function myNew(Constructor, ...args) {
@@ -485,6 +520,11 @@ async function getUser() {
 ### Interview Questions:
 
 **Q: Implement Promise.all, Promise.race, Promise.allSettled from scratch**
+
+> **📖 Definition:** `Promise.all` waits for all promises. `Promise.race` returns the first one that finishes. `Promise.allSettled` waits for all and tells success or failure of each.
+>
+> **🏢 Real-time Example:** You order 3 dishes. `all` means you start eating only when all 3 come. `race` means you take whichever comes first. `allSettled` means you wait for all, even if one is cancelled.
+
 ```javascript
 // Promise.all - resolves when ALL resolve, rejects on first rejection
 function promiseAll(promises) {
@@ -541,6 +581,11 @@ function promiseAllSettled(promises) {
 ```
 
 **Q: What's the difference between microtasks and macrotasks?**
+
+> **📖 Definition:** Microtasks (promises) run right after the current code. Macrotasks (setTimeout, events) run later, one at a time. Microtasks always go first.
+>
+> **🏢 Real-time Example:** At a hospital, emergency cases (microtasks) are treated before normal appointments (macrotasks), even if the appointment was booked earlier.
+
 ```javascript
 // Microtasks (higher priority):
 // - Promise.then/catch/finally
@@ -573,6 +618,11 @@ console.log('5');
 ```
 
 **Q: Error handling patterns with async/await**
+
+> **📖 Definition:** Use `try/catch` around `await` to handle errors. For many calls, use `Promise.allSettled` so one failure does not stop all.
+>
+> **🏢 Real-time Example:** A payment app wraps the payment call in try/catch. If it fails, the user sees 'Payment failed, try again' instead of a blank page.
+
 ```javascript
 // Pattern 1: try/catch (basic)
 async function fetchData() {
@@ -663,6 +713,11 @@ async function fetchWithRetry(url, retries = 3, delay = 1000) {
 ### Interview Questions:
 
 **Q: Why should you NOT use array index as key?**
+
+> **📖 Definition:** React uses `key` to identify each list item. If you use the index and the list order changes, React gets confused and may show wrong data.
+>
+> **🏢 Real-time Example:** In a list of inputs, you delete the first row. With index keys, the second row's text may move into the first row's box. With a unique ID as key, each row stays correct.
+
 ```javascript
 // BAD: Index as key causes bugs with stateful components
 function TodoList({ todos }) {
@@ -691,6 +746,11 @@ function TodoList({ todos }) {
 ```
 
 **Q: How does React optimize rendering with O(n) instead of O(n³)?**
+
+> **📖 Definition:** React does not compare every old and new tree fully. It uses two shortcuts: different element types mean replace it, and keys identify list items. This makes it fast.
+>
+> **🏢 Real-time Example:** Instead of comparing two big books page by page, you only check the chapter titles. If the title is the same, you check inside. If different, you replace the whole chapter.
+
 ```javascript
 // Traditional tree diff algorithm: O(n³) — too slow for UI
 // React's assumptions that make it O(n):
@@ -752,6 +812,11 @@ function Layout({ showSidebar }) {
 ### Interview Questions:
 
 **Q: How would you improve LCP?**
+
+> **📖 Definition:** LCP (Largest Contentful Paint) is how fast the biggest thing on screen (image or heading) appears. Make images small, preload the main image, and use a CDN.
+>
+> **🏢 Real-time Example:** On Amazon, the main banner should appear in under 2.5 seconds. If it takes 6 seconds, users leave. Compress it and load it first.
+
 ```html
 <!-- 1. Preload critical resources -->
 <link rel="preload" as="image" href="/hero-image.webp" />
@@ -786,6 +851,11 @@ new PerformanceObserver((list) => {
 ```
 
 **Q: How would you fix CLS issues?**
+
+> **📖 Definition:** CLS (Cumulative Layout Shift) measures how much the page jumps while loading. Fix it by giving images and ads a fixed width and height.
+>
+> **🏢 Real-time Example:** You are about to tap 'Cancel', then an ad loads above and the button moves, and you tap 'Pay'. That is layout shift. Reserving space for the ad prevents it.
+
 ```html
 <!-- 1. Always set width/height or aspect-ratio on images/videos -->
 <img src="photo.jpg" width="800" height="600" alt="..." />
@@ -836,6 +906,11 @@ new PerformanceObserver((list) => {
 ```
 
 **Q: How would you improve INP?**
+
+> **📖 Definition:** INP (Interaction to Next Paint) is how quickly the page reacts after a click or tap. Keep JavaScript work small, and split long tasks.
+>
+> **🏢 Real-time Example:** You click 'Add to cart' and nothing happens for a second. That is bad INP. Doing less work in the click handler makes it instant.
+
 ```javascript
 // INP = Interaction to Next Paint
 // User clicks → how long until screen updates?
@@ -913,6 +988,11 @@ BLOCKING RESOURCES:
 ### Interview Questions:
 
 **Q: How do you optimize the Critical Rendering Path?**
+
+> **📖 Definition:** The Critical Rendering Path is the steps a browser does to show the page: HTML, CSS, JS, layout, paint. To make it fast, load only what is needed first.
+>
+> **🏢 Real-time Example:** Like cooking: serve the starter first so the guest is not hungry. Load important CSS and content first, and load other scripts later.
+
 ```html
 <!-- 1. Inline critical CSS (above-the-fold styles) -->
 <head>
@@ -939,6 +1019,11 @@ BLOCKING RESOURCES:
 ```
 
 **Q: What's the difference between async and defer for scripts?**
+
+> **📖 Definition:** Both load scripts without blocking HTML. `async` runs the script as soon as it downloads. `defer` waits until HTML is fully read, and keeps the order.
+>
+> **🏢 Real-time Example:** `async` is like a delivery boy who rings the bell the moment he arrives. `defer` is like a delivery who waits until you finish your meal.
+
 ```html
 <!-- No attribute: Blocks HTML parsing, executes immediately -->
 <script src="app.js"></script>
@@ -998,6 +1083,11 @@ function App() {
 ### Interview Questions:
 
 **Q: How do you implement component-level code splitting?**
+
+> **📖 Definition:** Code splitting means loading a component's code only when it is needed, using `React.lazy` and `Suspense`.
+>
+> **🏢 Real-time Example:** An admin dashboard page is heavy. Normal users never open it, so its code loads only when an admin visits.
+
 ```javascript
 // Lazy load heavy components (charts, editors, modals)
 import { lazy, Suspense, useState } from 'react';
@@ -1043,6 +1133,11 @@ const Dashboard = lazy(() =>
 ```
 
 **Q: What is the difference between lazy loading and code splitting?**
+
+> **📖 Definition:** Code splitting is breaking the code into small files. Lazy loading is loading those files only when needed.
+>
+> **🏢 Real-time Example:** Splitting is cutting a pizza into slices. Lazy loading is taking a slice only when you are hungry.
+
 ```javascript
 // Code Splitting = Breaking bundle into smaller chunks (build-time concern)
 // Lazy Loading = Loading those chunks on demand (runtime concern)
@@ -1106,6 +1201,11 @@ const AdminPanel = lazy(() =>
 ### Interview Questions:
 
 **Q: How do you implement a custom lazy loading image component in React?**
+
+> **📖 Definition:** Lazy loading images means loading an image only when the user scrolls near it.
+>
+> **🏢 Real-time Example:** On Instagram, photos at the bottom are not downloaded until you scroll down. This saves data and time.
+
 ```javascript
 import { useState, useRef, useEffect } from 'react';
 
@@ -1207,6 +1307,11 @@ document.querySelectorAll('.animate-on-scroll').forEach(el => {
 ### Interview Questions:
 
 **Q: Implement infinite scroll with Intersection Observer in React**
+
+> **📖 Definition:** Intersection Observer tells you when an element comes into view. For infinite scroll, when the last item is seen, load the next page.
+>
+> **🏢 Real-time Example:** On a Facebook feed, when you reach the end of the loaded posts, the next posts load automatically.
+
 ```javascript
 import { useState, useEffect, useRef, useCallback } from 'react';
 
@@ -1327,6 +1432,11 @@ eventSource.onerror = () => {
 ### Interview Questions:
 
 **Q: When would you choose WebSocket vs SSE vs HTTP Polling?**
+
+> **📖 Definition:** Polling means asking the server again and again. SSE lets the server send updates one-way. WebSocket gives a two-way live connection.
+>
+> **🏢 Real-time Example:** Polling is asking 'is my food ready?' every minute. SSE is the restaurant telling you when it is ready. WebSocket is a phone call where both can talk anytime (live chat).
+
 ```javascript
 // HTTP Polling: Simple, works everywhere
 // Use when: Data changes infrequently, simplicity is priority
@@ -1355,6 +1465,11 @@ setInterval(async () => {
 ```
 
 **Q: How do you implement WebSocket with reconnection in React?**
+
+> **📖 Definition:** If the connection drops, the app should try to connect again after a short wait, increasing the wait each time (backoff).
+>
+> **🏢 Real-time Example:** In WhatsApp Web, if the internet goes off, it shows 'Connecting...' and tries again automatically when the internet returns.
+
 ```javascript
 import { useEffect, useRef, useState, useCallback } from 'react';
 
@@ -1498,6 +1613,11 @@ self.addEventListener('fetch', (event) => {
 ### Interview Questions:
 
 **Q: What caching strategies can Service Workers use?**
+
+> **📖 Definition:** A Service Worker sits between the app and the network. It can use cache first, network first, or stale-while-revalidate to serve files.
+>
+> **🏢 Real-time Example:** A news app shows the last saved articles when you are offline (cache first), and updates them in the background when internet is back.
+
 ```javascript
 // 1. Cache First (Offline-first) — Static assets
 self.addEventListener('fetch', (event) => {
@@ -1597,6 +1717,11 @@ window.addEventListener('scroll', throttledScroll);
 ### Interview Questions:
 
 **Q: Implement debounce with leading and trailing options**
+
+> **📖 Definition:** Debounce waits until the user stops doing something for some time, then runs once. Leading runs at the first call, trailing at the end.
+>
+> **🏢 Real-time Example:** In a search box, the API is called only after you stop typing for 300 ms, not on every letter.
+
 ```javascript
 function debounce(fn, delay, { leading = false, trailing = true } = {}) {
   let timeoutId;
@@ -1632,6 +1757,11 @@ const debouncedSearch = debounce(search, 300, { trailing: true });
 ```
 
 **Q: How do you use debounce in React correctly?**
+
+> **📖 Definition:** In React, a debounced function must be kept stable with `useMemo`/`useCallback`/`useRef`, or it is recreated on every render and stops working.
+>
+> **🏢 Real-time Example:** A search input calls the API after you stop typing. If the debounce is recreated each render, it fires on every letter.
+
 ```javascript
 import { useState, useCallback, useRef, useEffect } from 'react';
 
@@ -1717,6 +1847,11 @@ const fiberNode = {
 ### Interview Questions:
 
 **Q: How does Fiber enable time-slicing?**
+
+> **📖 Definition:** Fiber breaks rendering into small units of work. React can pause, let the browser do urgent things like typing, and then continue.
+>
+> **🏢 Real-time Example:** A cook cutting 100 vegetables stops when a customer asks a question, answers, and then continues cutting. The kitchen never looks stuck.
+
 ```javascript
 // Fiber breaks rendering into small units of work
 // Between each unit, it checks: "Is there higher priority work?"
@@ -1754,6 +1889,11 @@ requestIdleCallback(workLoop);
 ```
 
 **Q: What problem did Fiber solve compared to Stack Reconciler?**
+
+> **📖 Definition:** The old React rendered everything in one go and could not stop, which froze the screen. Fiber made rendering interruptible and prioritized.
+>
+> **🏢 Real-time Example:** Earlier, one long phone call blocked all other calls. Now calls can be put on hold and urgent calls go first.
+
 ```javascript
 // Stack Reconciler (React 15 and before):
 // - Recursive, synchronous traversal
@@ -1857,6 +1997,11 @@ function TabContainer() {
 ### Interview Questions:
 
 **Q: What is automatic batching in React 18?**
+
+> **📖 Definition:** React 18 groups multiple state updates into one re-render, even inside timeouts and promises. This means fewer renders and better speed.
+>
+> **🏢 Real-time Example:** Instead of making 3 trips to the shop for 3 items, you make one trip for all 3.
+
 ```javascript
 // React 17: Only batched inside event handlers
 function handleClick() {
@@ -1937,6 +2082,11 @@ function App() {
 ### Interview Questions:
 
 **Q: What is the Island Architecture and how does it relate to hydration?**
+
+> **📖 Definition:** Island Architecture keeps the page mostly static HTML, and only small interactive parts (islands) get JavaScript.
+>
+> **🏢 Real-time Example:** A blog page is plain text, only the comment box and 'like' button are interactive. Only those two parts load JavaScript.
+
 ```javascript
 // Island Architecture = Only hydrate interactive "islands" on the page
 // Static content stays as plain HTML (zero JavaScript!)
@@ -1972,6 +2122,11 @@ function App() {
 ```
 
 **Q: What is Progressive Hydration?**
+
+> **📖 Definition:** Hydration makes server HTML interactive. Progressive hydration does it part by part, not the whole page at once.
+>
+> **🏢 Real-time Example:** A house is handed over room by room. You can already use the living room while other rooms are still being finished.
+
 ```javascript
 // Progressive Hydration = Hydrate components lazily as they become visible/needed
 // Instead of hydrating entire page at once
@@ -2038,6 +2193,11 @@ function ProgressiveHydration({ children, whenVisible = false, whenIdle = false 
 ### Interview Questions:
 
 **Q: Implement a basic virtual list from scratch**
+
+> **📖 Definition:** A virtual list renders only the items visible on screen, not all of them.
+>
+> **🏢 Real-time Example:** A list of 1 lakh contacts: the phone shows only 10 on screen and reuses the same rows as you scroll.
+
 ```javascript
 import { useState, useRef, useCallback } from 'react';
 
@@ -2103,6 +2263,11 @@ function App() {
 ```
 
 **Q: How do you handle variable height items in virtual lists?**
+
+> **📖 Definition:** When items have different heights, you measure each item and remember its height to calculate scroll position.
+>
+> **🏢 Real-time Example:** In a chat app, messages are short or long. The list measures each message so scrolling still feels smooth.
+
 ```javascript
 // react-virtuoso handles this automatically:
 import { Virtuoso } from 'react-virtuoso';
@@ -2206,6 +2371,11 @@ console.log('Side effect!'); // This runs on import! Can't be removed
 ### Interview Questions:
 
 **Q: How do you verify tree shaking is working?**
+
+> **📖 Definition:** Tree shaking removes unused code from the final bundle. Check the bundle size and use a bundle analyzer to confirm it.
+>
+> **🏢 Real-time Example:** Importing one function from a big library should not add the whole library. Like buying one item, not the whole shop.
+
 ```javascript
 // 1. Bundle Analyzer (visual inspection)
 // Webpack:
@@ -2261,6 +2431,11 @@ Browser caching layers (in order of check):
 ### Interview Questions:
 
 **Q: Explain HTTP caching headers and strategies**
+
+> **📖 Definition:** Headers like `Cache-Control`, `ETag` and `Expires` tell the browser how long to keep a file before asking the server again.
+>
+> **🏢 Real-time Example:** Your logo does not change often, so the browser keeps it for a year. Next time the page opens without downloading it again.
+
 ```javascript
 // ========= Cache-Control Header =========
 
@@ -2300,6 +2475,11 @@ Browser caching layers (in order of check):
 ```
 
 **Q: How do you implement caching in a React application?**
+
+> **📖 Definition:** In React, cache API data with libraries like React Query/SWR, or use memoization, so the same data is not fetched again and again.
+>
+> **🏢 Real-time Example:** A product page is opened again within a minute. The app shows saved data instantly and updates it in the background.
+
 ```javascript
 // 1. HTTP caching (Nginx config)
 // location /assets/ {
@@ -2369,6 +2549,11 @@ function useLocalStorageCache(key, fetchFn, ttl = 60000) {
 ### Interview Questions:
 
 **Q: Your React app bundle is 2MB. How do you reduce it?**
+
+> **📖 Definition:** A big bundle means slow load. Reduce it with code splitting, tree shaking, smaller libraries, and compression.
+>
+> **🏢 Real-time Example:** Replacing a 300 KB date library with a 5 KB one and lazy loading the charts page can cut the bundle by half.
+
 ```javascript
 // Step 1: Analyze what's in the bundle
 // npx vite-bundle-visualizer
@@ -2480,6 +2665,11 @@ export default {
 ### Interview Questions:
 
 **Q: How does content-visibility improve performance?**
+
+> **📖 Definition:** `content-visibility: auto` tells the browser to skip rendering parts of the page that are off screen until the user scrolls to them.
+>
+> **🏢 Real-time Example:** A long article page: the browser only prepares the part you are reading, not the whole page.
+
 ```css
 /* content-visibility: auto skips rendering of offscreen content */
 /* Think of it as "lazy rendering" built into CSS */
@@ -2552,6 +2742,11 @@ article > section {
 ### Interview Questions:
 
 **Q: When would you use Container Queries vs Media Queries?**
+
+> **📖 Definition:** Media queries change style based on the screen size. Container queries change style based on the size of the parent box.
+>
+> **🏢 Real-time Example:** A product card looks different in a narrow sidebar and in a wide main area, even on the same screen.
+
 ```css
 /* USE MEDIA QUERIES for:
    - Page-level layout changes (sidebar collapses on mobile)
@@ -2639,6 +2834,11 @@ src/
 ### Interview Questions:
 
 **Q: Show a real implementation of Atomic Design**
+
+> **📖 Definition:** Atomic Design builds UI from small parts: atoms (button), molecules (search box), organisms (header), templates and pages.
+>
+> **🏢 Real-time Example:** Like LEGO: small bricks make parts, parts make a model, and models make a full city.
+
 ```javascript
 // === ATOM: Button ===
 function Button({ variant = 'primary', size = 'md', children, ...props }) {
@@ -2719,6 +2919,11 @@ function DashboardPage() {
 ### Interview Questions:
 
 **Q: Implement Observer pattern for a custom event system**
+
+> **📖 Definition:** In the Observer pattern, many listeners subscribe to one source and get notified when something changes.
+>
+> **🏢 Real-time Example:** YouTube subscribers get a notification when a channel uploads a video.
+
 ```javascript
 // Observer/PubSub pattern — decouple components that need to communicate
 
@@ -2778,6 +2983,11 @@ function CartBadge() {
 ```
 
 **Q: Singleton pattern for managing global state/connections**
+
+> **📖 Definition:** Singleton means only one instance of something exists in the whole app.
+>
+> **🏢 Real-time Example:** A single shared WebSocket connection or one store for the whole app, like one principal for the whole school.
+
 ```javascript
 // Ensures only ONE instance exists across the entire application
 
@@ -2826,6 +3036,11 @@ api.get('/products'); // Uses the token set above
 ```
 
 **Q: Factory pattern for creating UI components dynamically**
+
+> **📖 Definition:** A Factory creates objects for you based on a type, so you don't write many if/else in many places.
+>
+> **🏢 Real-time Example:** A component factory returns a Button, Input or Checkbox depending on the `type` from the server form config.
+
 ```javascript
 // Factory creates objects without specifying exact class
 
@@ -2886,6 +3101,11 @@ function DynamicForm({ config, onSubmit }) {
 ### Interview Questions:
 
 **Q: Explain Flux architecture and compare with modern alternatives**
+
+> **📖 Definition:** Flux is one-way data flow: action, dispatcher, store, view. It makes state changes easy to follow. Redux is built on it.
+>
+> **🏢 Real-time Example:** In a bank, you fill a slip (action), the clerk (store) updates the account, and your passbook (view) shows the new balance.
+
 ```javascript
 // ========= FLUX (Redux) =========
 // Unidirectional data flow: Action → Dispatcher → Store → View
@@ -2986,6 +3206,11 @@ function TodoList() {
 ```
 
 **Q: When to use which state management?**
+
+> **📖 Definition:** Use local state for small things, Context for simple global values, Redux for large complex apps, and Zustand/Jotai for light and simple stores.
+>
+> **🏢 Real-time Example:** A theme toggle needs Context. A large trading dashboard needs Redux. A small shopping cart can use Zustand.
+
 ```
 | Requirement                    | Solution                        |
 |-------------------------------|---------------------------------|
@@ -3039,6 +3264,11 @@ observer.disconnect();
 ### Interview Questions:
 
 **Q: Build a custom React hook that detects DOM changes**
+
+> **📖 Definition:** MutationObserver watches the DOM and tells you when elements are added, removed, or changed.
+>
+> **🏢 Real-time Example:** A chrome extension that waits for a popup to appear on a page and then closes it automatically.
+
 ```javascript
 function useMutationObserver(ref, callback, options = {}) {
   useEffect(() => {
@@ -3100,6 +3330,11 @@ function AdContainer() {
 ### Interview Questions:
 
 **Q: How do you use IndexedDB for offline-first applications?**
+
+> **📖 Definition:** IndexedDB is a browser database for large data. It lets an app work offline and sync later.
+>
+> **🏢 Real-time Example:** A notes app saves your notes in the browser when there is no internet, and uploads them when you are online again.
+
 ```javascript
 // Modern wrapper using idb library (simplifies IndexedDB)
 // npm install idb
@@ -3218,6 +3453,11 @@ function useOfflineProducts() {
 ### Interview Questions:
 
 **Q: What causes memory leaks in React applications?**
+
+> **📖 Definition:** Memory leaks in React happen when timers, event listeners or subscriptions are not cleaned up when the component is removed.
+>
+> **🏢 Real-time Example:** A component sets `setInterval` but never clears it. Even after leaving the page, it keeps running and memory grows. Fix: clear it in the `useEffect` cleanup.
+
 ```javascript
 // 1. BAD: Subscribing without cleaning up
 function UserStatus({ userId }) {
@@ -3298,6 +3538,11 @@ const elementCache = new WeakMap(); // Elements can be GC'd
 ### Interview Questions:
 
 **Q: How do you use Web Workers in a React application?**
+
+> **📖 Definition:** A Web Worker runs JavaScript on a separate thread, so heavy work does not freeze the page.
+>
+> **🏢 Real-time Example:** Processing a big Excel file in a worker keeps the page smooth while a progress bar updates.
+
 ```javascript
 // worker.js
 self.onmessage = function(event) {
@@ -3422,6 +3667,11 @@ export default async function handler(req, res) {
 ### Interview Questions:
 
 **Q: When to use SSG vs SSR vs ISR vs CSR?**
+
+> **📖 Definition:** CSR builds the page in the browser. SSR builds it on each request on the server. SSG builds it once at build time. ISR is SSG that refreshes after some time.
+>
+> **🏢 Real-time Example:** A blog uses SSG (fast, rarely changes). A product page uses ISR (changes sometimes). A dashboard uses CSR. A news homepage with personal data can use SSR.
+
 ```
 | Rendering Strategy | When to Use | Example |
 |-------------------|-------------|---------|
@@ -3446,6 +3696,11 @@ Decision tree:
 ### Interview Questions:
 
 **Q: How does Island Architecture differ from traditional SPA and SSR?**
+
+> **📖 Definition:** A normal SPA sends a lot of JavaScript for the whole page. Islands send JavaScript only for the interactive parts.
+>
+> **🏢 Real-time Example:** A marketing page with one contact form: the SPA loads JS for everything, islands load JS only for the form.
+
 ```javascript
 // Traditional SPA: Ship ALL JavaScript, hydrate ENTIRE page
 // └─ Bundle: 500KB+ JS, TTI: 3-5 seconds
@@ -3538,6 +3793,11 @@ function renderLargeList(items) {
 ### Interview Questions:
 
 **Q: How does React use time slicing with startTransition?**
+
+> **📖 Definition:** `startTransition` marks an update as not urgent. React keeps typing smooth and does the heavy update in small slices.
+>
+> **🏢 Real-time Example:** While typing in a search box, the input responds instantly and the big result list updates slightly later.
+
 ```javascript
 // startTransition tells React: "This update is not urgent"
 // React can interrupt it to handle urgent updates (typing, clicking)
@@ -3636,6 +3896,11 @@ function SearchWithFilters() {
 ### Interview Questions:
 
 **Q: How do CSS Layers solve the "Tailwind vs custom CSS" specificity war?**
+
+> **📖 Definition:** `@layer` lets you set the order of CSS groups, so a later layer wins no matter how strong the selector is.
+>
+> **🏢 Real-time Example:** Put Tailwind in a lower layer and your custom CSS in a higher layer. Then your CSS wins without `!important`.
+
 ```css
 /* Problem without layers: */
 /* tailwind.css */
@@ -3821,6 +4086,11 @@ registerPaint('checkerboard', CheckerboardPainter);
 ### Interview Questions:
 
 **Q: How do micro frontends communicate?**
+
+> **📖 Definition:** Micro frontends are small independent apps in one page. They talk using custom events, shared state, or props.
+>
+> **🏢 Real-time Example:** In an e-commerce site, the Cart team and the Header team are separate. When an item is added, Cart sends an event and Header updates the cart count.
+
 ```javascript
 // 1. Custom Events (loosely coupled)
 // Product micro-frontend:
@@ -3959,6 +4229,10 @@ function ShellApp() {
 
 **Q: Users report your e-commerce page takes 8 seconds to load. How do you investigate and fix?**
 
+> **📖 Definition:** Slow page investigation: measure first (Lighthouse, Network tab), then fix the biggest problems like large images, heavy JS, and slow APIs.
+>
+> **🏢 Real-time Example:** On a shopping page, you find a 3 MB banner image and a 1.5 MB JS bundle. You compress the image, split code, and load below-the-fold content later. Load time drops to 2 seconds.
+
 ```javascript
 // Step 1: Measure (Lighthouse, WebPageTest, Chrome DevTools Performance tab)
 // Check Core Web Vitals: LCP, CLS, INP
@@ -4007,6 +4281,10 @@ const { data } = useQuery({
 ### Scenario 2: React Performance
 
 **Q: A React component re-renders 50 times when user types in search input. How to fix?**
+
+> **📖 Definition:** Too many re-renders happen when typing changes state of a big parent. Fix by debouncing, moving state down, and using `memo`.
+>
+> **🏢 Real-time Example:** Typing in a search box re-renders the whole product list on every letter. Debounce the search and memoize the list.
 
 ```javascript
 // Problem: Parent re-renders on every keystroke → all children re-render
@@ -4078,6 +4356,10 @@ worker.onmessage = (e) => setFilteredResults(e.data);
 ### Scenario 3: State Management
 
 **Q: You have a complex form with 20+ fields, validation, and conditional logic. How do you manage state?**
+
+> **📖 Definition:** For big forms, use a form library like React Hook Form with a schema validator, so fields do not re-render the whole form.
+>
+> **🏢 Real-time Example:** A bank loan form with many fields and conditional sections is handled by React Hook Form + Zod, and stays fast.
 
 ```javascript
 // Use React Hook Form + Zod for complex forms
@@ -4172,6 +4454,10 @@ function ComplexForm() {
 ### Scenario 4: Accessibility
 
 **Q: How do you make a custom dropdown accessible?**
+
+> **📖 Definition:** An accessible dropdown works with keyboard and screen readers: correct ARIA roles, arrow keys, Enter/Esc, and focus handling.
+>
+> **🏢 Real-time Example:** A blind user can open the dropdown with the keyboard and the screen reader reads each option.
 
 ```javascript
 // Custom accessible dropdown (WAI-ARIA compliant)
@@ -4270,6 +4556,10 @@ function AccessibleDropdown({ options, value, onChange, label }) {
 ### Scenario 5: Error Handling
 
 **Q: How do you implement a robust error handling strategy in a React application?**
+
+> **📖 Definition:** Use Error Boundaries for UI crashes, try/catch for API calls, and show friendly messages and logs.
+>
+> **🏢 Real-time Example:** If the payment widget crashes, an Error Boundary shows 'Something went wrong' for that part, and the rest of the page keeps working.
 
 ```javascript
 // 1. Error Boundary (catches render errors)
@@ -4373,6 +4663,10 @@ window.addEventListener('error', (event) => {
 
 **Q: Your React SPA has poor SEO. How do you fix it?**
 
+> **📖 Definition:** SPAs send an empty HTML first, which is bad for search engines. Fix with SSR/SSG (Next.js), meta tags and a sitemap.
+>
+> **🏢 Real-time Example:** An e-commerce product page built with SSR shows its title and description to Google, so it ranks in search results.
+
 ```javascript
 // Problem: SPA renders content on client → search engines see empty HTML
 // Google can execute JS, but other engines and social media crawlers can't
@@ -4450,6 +4744,10 @@ function ProductPage({ product }) {
 ### Scenario 7: Real-time Features
 
 **Q: Build a real-time collaborative text indicator ("User is typing...")**
+
+> **📖 Definition:** A typing indicator sends a small event through WebSocket when the user types, and removes it after a pause.
+>
+> **🏢 Real-time Example:** In WhatsApp, you see 'Rahul is typing...' and it disappears when he stops.
 
 ```javascript
 // Using WebSocket + Debounce
@@ -4529,6 +4827,10 @@ function CollaborativeChat({ roomId }) {
 ### Scenario 8: Testing
 
 **Q: How do you test a complex React component that fetches data and handles user interactions?**
+
+> **📖 Definition:** Test what the user sees and does, with React Testing Library and mock APIs, instead of testing internal details.
+>
+> **🏢 Real-time Example:** In a login form test, type the email and password, click Login, and check that the success message appears.
 
 ```javascript
 // Using React Testing Library + MSW (Mock Service Worker)
@@ -4633,6 +4935,10 @@ describe('ProductSearch', () => {
 <a id="q-what-are-react-hooks-rules-and-why"></a>
 ### Q: What are React hooks rules and why?
 
+> **📖 Definition:** Hooks must be called at the top level and only inside React components or custom hooks. This lets React keep them in the same order on every render.
+>
+> **🏢 Real-time Example:** Like a numbered locker: React gives each hook a locker number by order. If you skip a hook in an if-statement, the numbers mismatch and wrong data is returned.
+
 ```javascript
 // Rule 1: Only call hooks at the TOP LEVEL
 // Never inside loops, conditions, or nested functions
@@ -4670,6 +4976,10 @@ function Component({ isLoggedIn }) {
 <a id="q-explain-useref-vs-usestate-vs-usecallback-vs-usememo"></a>
 ### Q: Explain useRef vs useState vs useCallback vs useMemo
 
+> **📖 Definition:** `useState` stores data and re-renders on change. `useRef` stores a value without re-render. `useCallback` and `useMemo` remember a function and a value.
+>
+> **🏢 Real-time Example:** `useState` is a scoreboard that updates on screen. `useRef` is a sticky note in your pocket. `useMemo` saves a calculation result so you don't redo it.
+
 ```javascript
 // useState: State that triggers re-render when changed
 const [count, setCount] = useState(0);
@@ -4703,6 +5013,10 @@ const handleClick = useCallback(() => {
 
 <a id="q-how-does-react-context-work-and-when-not-to-use-it"></a>
 ### Q: How does React Context work and when NOT to use it?
+
+> **📖 Definition:** Context shares data with many components without passing props. But all consumers re-render when the value changes, so don't use it for fast-changing data.
+>
+> **🏢 Real-time Example:** Theme and language are good for Context. A value that changes every second, like a timer, is bad for Context.
 
 ```javascript
 // Context = Pass data through component tree without prop drilling
@@ -4755,6 +5069,10 @@ const useCartStore = create(set => ({ cart: [], addItem: (item) => {...} }));
 <a id="q-explain-the-difference-between-controlled-and-uncontrolled-components"></a>
 ### Q: Explain the difference between controlled and uncontrolled components
 
+> **📖 Definition:** In a controlled component, React state controls the input value. In an uncontrolled one, the DOM keeps the value and you read it with a ref.
+>
+> **🏢 Real-time Example:** Controlled is like a teacher who reads every word you write. Uncontrolled is like submitting the notebook at the end.
+
 ```javascript
 // CONTROLLED: React state is the "single source of truth"
 function ControlledInput() {
@@ -4796,6 +5114,10 @@ function UncontrolledInput() {
 
 <a id="q-what-is-react-server-components-rsc"></a>
 ### Q: What is React Server Components (RSC)?
+
+> **📖 Definition:** Server Components run only on the server and send ready HTML-like output, so less JavaScript goes to the browser.
+>
+> **🏢 Real-time Example:** A product page fetches data on the server with no API call from the browser, and only the 'Add to cart' button is a client component.
 
 ```javascript
 // RSC (Next.js 13+ App Router) = Components that run ONLY on server
@@ -4853,6 +5175,10 @@ function AddToCartButton({ productId }) {
 
 <a id="q-how-do-you-handle-authentication-in-a-react-app"></a>
 ### Q: How do you handle authentication in a React app?
+
+> **📖 Definition:** Log in with the server, store the token safely (httpOnly cookie), protect routes, and refresh the token when it expires.
+>
+> **🏢 Real-time Example:** A user logs in, the server sets a cookie, and a Protected Route sends users without login back to the login page.
 
 ```javascript
 // Complete auth flow:
@@ -4970,6 +5296,10 @@ axios.interceptors.response.use(
 
 <a id="q-what-is-the-difference-between-csr-ssr-ssg-and-isr"></a>
 ### Q: What is the difference between CSR, SSR, SSG, and ISR?
+
+> **📖 Definition:** CSR renders in the browser, SSR on each request on the server, SSG at build time, and ISR is SSG that updates after a time.
+>
+> **🏢 Real-time Example:** A blog (SSG), a product page (ISR), a user dashboard (CSR), and a news page with live data (SSR).
 
 ```
 | Strategy | When HTML Generated | Fresh Data? | SEO | Performance |
