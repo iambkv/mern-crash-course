@@ -114,3 +114,55 @@ docker compose down
 ```
 
 After changing app code, use `docker compose up --build -d` to rebuild and start the updated image. With Compose, you do not need to run a separate `docker build` or type the long `docker run` command; those settings are stored in `docker-compose.yml`.
+
+## Run locally with Kubernetes
+
+Kubernetes manages containers as a cluster. A **Deployment** keeps the requested number of app Pods running, a **Service** gives those Pods a stable network address, and a **Secret** supplies private environment variables. For this project, Kubernetes runs the MERN app container; MongoDB remains at the host/database specified by `MONGO_URI` (this setup does not create a MongoDB Pod).
+
+You do not need a remote server. Install Docker Desktop and `kubectl`, then create a local cluster with [kind](https://kind.sigs.k8s.io/), which runs Kubernetes nodes as Docker containers. From the project root in PowerShell:
+
+```powershell
+# Create a local, single-node Kubernetes cluster (run once).
+kind create cluster --name mern-local
+
+# Build the app image and make it available to the kind cluster.
+docker build -t mern-app:local .
+kind load docker-image mern-app:local --name mern-local
+
+# Create/update a Kubernetes Secret from the local .env file.
+# Keep .env private; do not commit it to Git.
+kubectl create secret generic mern-app-secrets --from-env-file=.env --dry-run=client -o yaml | kubectl apply -f -
+
+# Create the Deployment and Service from the Kubernetes manifests.
+kubectl apply -f k8s/
+
+# Wait until the app Pod is ready, then forward local port 5000 to the Service.
+kubectl rollout status deployment/mern-app --timeout=180s
+kubectl port-forward service/mern-app 5000:5000
+```
+
+Keep the `port-forward` command running and open [http://localhost:5000](http://localhost:5000). In another terminal, inspect the running resources and app logs:
+
+```powershell
+kubectl get deployments,pods,services
+kubectl logs deployment/mern-app
+```
+
+After changing application code, rebuild and reload the local image, then restart the Deployment:
+
+```powershell
+docker build -t mern-app:local .
+kind load docker-image mern-app:local --name mern-local
+kubectl rollout restart deployment/mern-app
+kubectl rollout status deployment/mern-app --timeout=180s
+```
+
+When finished, stop port-forwarding with Ctrl+C. Remove the app resources and local cluster when you no longer need them:
+
+```powershell
+kubectl delete -f k8s/
+kubectl delete secret mern-app-secrets
+kind delete cluster --name mern-local
+```
+
+In this local flow, `docker build` creates the app image, kind provides the local Kubernetes cluster, `kubectl apply` tells Kubernetes the desired state, the Deployment keeps the Pod running, and the Service plus `port-forward` makes the app reachable from your browser. If the Pod fails, inspect `kubectl describe pod -l app=mern-app` and `kubectl logs deployment/mern-app`; a MongoDB URI/network issue can stop the backend even when the manifests are valid.
